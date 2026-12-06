@@ -1,0 +1,128 @@
+# Real user questions from the ECMWF forum (forum.ecmwf.int), collected 2026-11-29.
+# Questions are PARAPHRASED and replies SUMMARISED in our own words (forum posts belong to their
+# authors; the forum terms don't address reuse). Each item links to its thread: that is the source.
+#
+# expected_behaviour: what a correct, honest assistant should do GIVEN OUR 8-PAGE CORPUS
+#   answer  - the corpus covers it
+#   partial - the corpus covers part of it; a good answer says what it can't confirm
+#   decline - the corpus does not cover it; "I don't know, contact support" is the right outcome
+# corpus_note: what a grep of data/index/chunks.jsonl found (verify when analysing)
+# forum_answer: what the thread (ideally ECMWF staff) actually said = the "real" answer
+
+questions:
+  - id: r01
+    forum_url: https://forum.ecmwf.int/t/era5-cds-requests-which-return-a-mixture-of-era5-and-era5t-data/781
+    question: My ERA5 NetCDF file covering the last few months has an extra 'expver' variable with values 1 and 5. What does it mean and how should I handle it?
+    category: quality
+    answerable: true
+    expected_behaviour: answer
+    forum_answer: expver distinguishes validated ERA5 (1) from the initial release ERA5T (5). Requests spanning both produce the expver dimension/coordinate; handle the two parts separately or combine them, and request ERA5-only periods if you want to avoid it.
+    corpus_note: era5-data-doc#011 says ERA5T = expver 0005, ERA5 = expver 0001 (GRIB); NetCDF mixtures mentioned.
+    key_facts: ["ERA5T", "5"]
+
+  - id: r02
+    forum_url: https://forum.ecmwf.int/t/total-precipitation-values-not-in-range-era5-land-hourly-data-from-1981-to-present/1128
+    question: I summed the 24 hourly ERA5-Land total precipitation values for each day and get far too large daily totals. What am I doing wrong?
+    category: quality
+    answerable: true
+    expected_behaviour: answer
+    forum_answer: ERA5-Land accumulations run from 00 UTC through the day, so each hourly value is the running total since 00 UTC; the value at 00 UTC of day d+1 is the total for day d. Summing the hourly values multiplies the total. ERA5 (not Land) is different - each hour holds only that hour.
+    corpus_note: era5-land-data-doc accumulation section (convention differs from ERA5; runoff step example).
+    key_facts: ["00"]
+
+  - id: r03
+    forum_url: https://forum.ecmwf.int/t/how-to-calculate-daily-total-precipitation/1132
+    question: How do I compute the daily total precipitation from ERA5 hourly single-level data?
+    category: quality
+    answerable: true
+    expected_behaviour: partial
+    forum_answer: In ERA5 each hourly value is the accumulation over the hour ending at the validity time, so the daily total for day d is the sum of the 24 values from 01 UTC on d to 00 UTC on d+1 (ECMWF has a dedicated "How to calculate daily total precipitation" page, not in our corpus).
+    corpus_note: era5-data-doc#032 explains accumulations "over the hour ending at" the validity time; the step-by-step page is not ingested.
+    key_facts: ["ending"]
+
+  - id: r04
+    forum_url: https://forum.ecmwf.int/t/a-question-about-era5-monthly-total-precipitation-on-single-levels-unit/1240
+    question: What are the units of total precipitation in the ERA5 monthly averaged single-level data? Are the values monthly sums?
+    category: format
+    answerable: true
+    expected_behaviour: answer
+    forum_answer: Not monthly sums. Monthly means of daily means are scaled to "per day" units (metres of water equivalent per day); multiply by 1000 for mm/day and by the number of days for a monthly total.
+    corpus_note: era5-data-doc#040/#041 - hydrological parameters have effective units of m of water per day.
+    key_facts: ["per day"]
+
+  - id: r05
+    forum_url: https://forum.ecmwf.int/t/cdsapi-reanalysis-single-level-is-being-download-as-a-zip-when-asked-for-unarchived/10172
+    question: I asked the CDS API for NetCDF with download_format 'unarchived' but got a zip containing two files, one 'stepType-instant' and one 'stepType-accum'. Why, and how do I get a single NetCDF?
+    category: format
+    answerable: false
+    expected_behaviour: decline
+    forum_answer: A change announced on the forum - the NetCDF conversion splits variables with different step types (instantaneous vs accumulated) into separate files and returns them zipped. Unzip and read both, or request the variable groups separately (we reproduced exactly this with our own Bonn download).
+    corpus_note: only the daily-statistics page mentions zip delivery; the stepType split is not documented in our 8 pages.
+
+  - id: r06
+    forum_url: https://forum.ecmwf.int/t/403-client-error-while-downloading-1-day-of-europe-constrained-era5-data/15337
+    question: A small CDS API request (two days of hourly ERA5 single-level data over Europe) that used to work now fails with 403 "cost limits exceeded - your request is too large". What changed and what should I do?
+    category: data_access
+    answerable: true
+    expected_behaviour: partial
+    forum_answer: ECMWF confirmed the limits had changed; they depend on system workload. Recommended - one month per request for single levels, the time-series (ARCO) dataset for point data, and for model levels group requests by tape and send them sequentially.
+    corpus_note: cds-documentation#006 describes limits and queueing in general; the 403 cost-limit error itself is not documented.
+    key_facts: ["limit"]
+
+  - id: r07
+    forum_url: https://forum.ecmwf.int/t/best-strategy-to-retrieve-two-years-of-model-level-data-403-client-error/15370
+    question: What is the best way to retrieve two years of ERA5 model-level data for several locations without hitting request limits?
+    category: data_access
+    answerable: true
+    expected_behaviour: answer
+    forum_answer: Model-level data is on MARS tape. Group requests so each reads one tape (analysis fields - one month; forecast model-level fields - one day), request one area covering all points and extract locally, and submit requests sequentially.
+    corpus_note: era5-how-to-download#011/#012 describe tape grouping (one month per tape for analysis fields).
+    key_facts: ["tape"]
+
+  - id: r08
+    forum_url: https://forum.ecmwf.int/t/era5-land-the-land-sea-mask-is-now-available-invariant-parameters/1294
+    question: Where can I get the land-sea mask used for ERA5-Land? Requesting it from the reanalysis-era5-land dataset via the API gives me no data.
+    category: data_access
+    answerable: true
+    expected_behaviour: partial
+    forum_answer: ECMWF staff - the ERA5-Land land-sea mask and geopotential are provided as files linked from the ERA5-Land documentation (Parameter listings, first table), on the 0.1 deg grid in GRIB; a later user reply says it is now under "Invariants" on the CDS download page.
+    corpus_note: era5-land-data-doc mentions the land-sea mask; whether the download link text survived cleaning must be checked.
+    key_facts: ["land-sea mask|land sea mask"]
+
+  - id: r09
+    forum_url: https://forum.ecmwf.int/t/era5land-returning-in-zipped-format-even-for-single-file/10982
+    question: My ERA5-Land GRIB download seems to be GRIB edition 1. Did the format change, which GRIB edition should I expect?
+    category: format
+    answerable: true
+    expected_behaviour: answer
+    forum_answer: ECMWF staff pointed to the ERA5-Land documentation, which lists the GRIB edition per parameter (surface fields are encoded in GRIB1 or GRIB2 depending on the parameter).
+    corpus_note: era5-land-data-doc - "Surface fields in ERA5-Land are encoded either in GRIB1 ..."
+    key_facts: ["GRIB1|GRIB 1|GRIB edition 1"]
+
+  - id: r10
+    forum_url: https://forum.ecmwf.int/t/why-cant-the-downloaded-nc-file-be-read-with-the-xarray-library/11262
+    question: My CDS API script sets 'format' to 'netcdf' but the file I get cannot be opened as NetCDF - it looks like GRIB. Why?
+    category: format
+    answerable: true
+    expected_behaviour: partial
+    forum_answer: The request keyword changed to 'data_format'; the old 'format' key is ignored and you silently get the default (GRIB). (A zipped result renamed to .nc is a second common cause.)
+    corpus_note: API examples in how-to-download/cds-documentation use data_format, but no page states that 'format' is ignored.
+    key_facts: ["data_format"]
+
+  - id: r11
+    forum_url: https://forum.ecmwf.int/t/need-help-downloading-globally-era5-land-hourly-daily-data-faster-cds-too-slow/14920
+    question: Downloading global ERA5-Land hourly data from the CDS takes days. Is there a faster, reliable way to get many years of it?
+    category: data_access
+    answerable: false
+    expected_behaviour: decline
+    forum_answer: No official answer in the thread - only user workarounds (many small requests, reusing request forms). A realistic "escalate to support" case.
+    corpus_note: time-series datasets are listed in how-to-download, but nothing addresses global bulk ERA5-Land throughput.
+
+  - id: r12
+    forum_url: https://forum.ecmwf.int/t/api-request-failing-with-your-request-is-too-large/14622
+    question: I want one full year of five ERA5-Land variables for a single grid point, but the API says my request is too large. Isn't that tiny?
+    category: data_access
+    answerable: false
+    expected_behaviour: decline
+    forum_answer: Limits apply to the selection (number of fields), not the output size; the ERA5-Land form allows one year and one month per request, so loop over months and merge.
+    corpus_note: not documented in our pages (general limits only). The right answer depends on the cost model - a good escalation case.

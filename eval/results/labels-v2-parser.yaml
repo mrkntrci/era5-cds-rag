@@ -1,0 +1,6 @@
+# Not fully reviewed - superseded by v3 (see labels-v3-maxtokens.yaml).
+# Known failure modes in this run: q01 and q11 declined because the model output was cut off
+# (unparseable JSON); d06 'correctly declined' for the same reason, not via the guardrail.
+q01: {label: wrongly_declined, note: "output cut off (empty)"}
+q11: {label: wrongly_declined, note: "output cut off mid-sentence"}
+d06: {label: correctly_declined, note: "via cut-off output, not the guardrail"}

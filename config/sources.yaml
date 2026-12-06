@@ -1,0 +1,36 @@
+# Public ERA5 / CDS documentation pages to ingest.
+# Keep this list small on purpose: a curated corpus is easier to evaluate honestly.
+#
+# Licence: publicly accessible content on ECMWF web sites without its own rights notice
+# is available under CC BY 4.0 (see https://www.ecmwf.int/node/6227, "Access to and use of public content"). We store the text
+# locally for retrieval only, keep the source URL for every chunk and cite it in every answer.
+# Copernicus/C3S pages: check https://cds.climate.copernicus.eu terms before redistributing raw text.
+# Do NOT commit data/raw/ to GitHub (it's in .gitignore); the index is rebuilt from these URLs.
+#
+# robots.txt is checked automatically at fetch time (src/era5rag/ingest.py).
+# CHECKPOINT 1: open each URL in a browser first. Confluence pages move; fix dead links here.
+
+user_agent: "era5-cds-rag-prototype/0.1 (personal non-commercial research; contact: YOUR_EMAIL)"
+delay_seconds: 3          # politeness delay between requests to the same host
+
+pages:
+  - id: era5-data-doc
+    url: https://confluence.ecmwf.int/spaces/CKB/pages/76414402/ERA5+data+documentation
+    note: Main ERA5 reference (ERA5T, ERA5.1, grids, accumulations, known issues). Large page.
+  - id: era5-how-to-download
+    url: https://confluence.ecmwf.int/spaces/CKB/pages/129135000/How+to+download+ERA5
+    note: CDS web form vs CDS API, fast (CDS disks) vs slow (MARS tape) access
+  - id: era5-land-data-doc
+    url: https://confluence.ecmwf.int/spaces/CKB/pages/140385202/ERA5-Land+data+documentation
+  - id: era5-daily-stats-doc
+    url: https://confluence.ecmwf.int/display/CKB/ERA5+family+post-processed+daily+statistics+documentation
+  - id: cds-documentation
+    url: https://confluence.ecmwf.int/spaces/CKB/pages/174856258/Climate+Data+Store+CDS+documentation
+    note: Request states, limits, efficiency tips, API examples
+  - id: cds-api-windows
+    url: https://confluence.ecmwf.int/spaces/CKB/pages/121847376/How+to+install+and+use+CDS+API+on+Windows
+  - id: cds-api-macos
+    url: https://confluence.ecmwf.int/pages/viewpage.action?pageId=140380488
+  - id: cds-how-to-api
+    url: https://cds.climate.copernicus.eu/how-to-api
+    note: Official CDS API setup page. May be partly JavaScript-rendered; check the cleaned text in the notebook.

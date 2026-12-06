@@ -1,0 +1,22 @@
+# core RAG
+requests>=2.31
+beautifulsoup4>=4.12
+pyyaml>=6.0
+numpy>=1.26
+faiss-cpu>=1.8          # exact search on a few thousand vectors: CPU is plenty
+sentence-transformers>=3.0   # install a CUDA build of torch first if you want GPU embeddings
+python-dotenv>=1.0
+# LLM clients (install the one you use)
+openai>=1.40
+anthropic>=0.40
+# notebook + evaluation
+jupyterlab
+pandas
+matplotlib
+pytest
+scikit-learn            # only for the offline test embedder
+# GRIB / NetCDF demo
+cdsapi>=0.7.7
+xarray
+netCDF4
+cfgrib                  # needs ecCodes; pip install eccodes usually ships the binary, else: conda install -c conda-forge eccodes

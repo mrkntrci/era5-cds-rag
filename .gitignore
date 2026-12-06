@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+# fetched docs and derived index: rebuilt from config/sources.yaml, not redistributed
+data/raw/
+data/index/
+# ERA5 sample files
+data/era5/
+*.idx
+# keep evaluation results: they are part of the deliverable
+!eval/results/

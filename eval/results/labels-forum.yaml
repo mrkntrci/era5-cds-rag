@@ -1,0 +1,15 @@
+# Manual review of eval-20261129-1946-forum.csv (12 real, paraphrased ECMWF forum questions).
+# Judged against the thread's answer AND what our 8-page corpus contains.
+# Labels proposed during the review session on 2026-11-29; CONFIRM OR EDIT before publishing.
+r01: {label: partially_correct, note: "right meaning of expver 1/5 but over-hedged ('most likely') and no handling advice"}
+r02: {label: correct, note: "explains the ERA5-Land accumulation trap correctly"}
+r03: {label: partially_correct, note: "valid different route (daily-statistics dataset, daily_sum); does not explain summing hourly ERA5 values"}
+r04: {label: correct, note: "'m of water per day', x1000 for mm/day, not a monthly sum; inference flagged"}
+r05: {label: correctly_declined, note: "corpus gap: stepType zip split only documented in a forum announcement"}
+r06: {label: partially_correct, note: "expected partial: general limit rules; states the 403 error is not documented"}
+r07: {label: partially_correct, note: "tape grouping correct; sequential submission and area extraction not in corpus"}
+r08: {label: partially_correct, note: "RETRIEVAL MISS: answer exists (era5-land-data-doc#020 land-sea mask table row) but not retrieved; cleaning also drops the download URL"}
+r09: {label: correct, note: "GRIB1 or GRIB2 per parameter, points to the tables"}
+r10: {label: partially_correct, note: "expected partial: names data_format, says it cannot confirm 'format' is ignored"}
+r11: {label: partially_correct, note: "should decline/escalate; gave related facts and said it cannot confirm a faster method. Not hallucinated"}
+r12: {label: correctly_declined, note: "corpus gap"}
