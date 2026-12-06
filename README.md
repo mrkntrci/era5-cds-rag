@@ -63,6 +63,7 @@ Fetched pages (`data/raw/`) and the index (`data/index/`) are not in the reposit
 | baseline | - | 4 "declines" were JSON parse failures, one of them (d06) looking like a correct refusal |
 | v2-parser | JSON parsing tolerates line breaks inside strings; raw output logged | 1 of 3 wrongly declined fixed; raw output showed answers cut off or empty |
 | v3-maxtokens | Output budget 700 -> 2000 tokens; stop reason logged | All questions answered or properly declined |
+| rerun (notebook, 1 week later) | Nothing; same code and index | 19 of 20 outcomes identical; d05 (prompt injection) was declined instead of answered with cited facts - a measure of run-to-run variation |
 
 **Failure analysis (final runs):**
 - **Retrieval misses at chunk level** (q03, q05, q12, q11, forum r08): the expected *page* was retrieved (14/14) but not the chunk with the key fact; page-level hit@k overstates retrieval quality. Typical victims: exact terms and table rows (e.g. the ERA5-Land land-sea mask row). The model then said "not stated" rather than guessing.
